@@ -1,4 +1,3 @@
-// src/components/layout/NavigationButtons.tsx
 import React from 'react';
 
 type NavigationButtonsProps = {

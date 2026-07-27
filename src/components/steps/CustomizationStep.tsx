@@ -1,4 +1,3 @@
-// src/components/steps/CustomizationStep.tsx
 import React from 'react';
 import { StepWrapper } from '../layout/StepWrapper';
 

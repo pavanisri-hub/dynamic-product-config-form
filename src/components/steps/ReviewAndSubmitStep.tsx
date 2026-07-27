@@ -1,4 +1,3 @@
-// src/components/steps/ReviewAndSubmitStep.tsx
 import React from 'react';
 import { StepWrapper } from '../layout/StepWrapper';
 

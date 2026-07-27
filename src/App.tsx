@@ -1,4 +1,3 @@
-// src/App.tsx
 import React from 'react';
 import { useConfigContext } from './state/ConfigContext';
 import {
@@ -6,24 +5,33 @@ import {
   ComponentConfigStep,
   CustomizationStep,
   ReviewAndSubmitStep,
-} from './components/steps'; // we'll define an index file next
+} from './components/steps';
 import { NavigationButtons } from './components/layout/NavigationButtons';
+import { validateStep } from './utils/validationRules';
 
 const TOTAL_STEPS = 4;
 
 const App: React.FC = () => {
   const { state, dispatch } = useConfigContext();
-  const { currentStep } = state;
+  const { currentStep, validationErrors } = state;
 
   const isFirstStep = currentStep === 0;
   const isLastStep = currentStep === TOTAL_STEPS - 1;
 
   const handleNext = () => {
+    const errors = validateStep(state);
+    if (Object.keys(errors).length > 0) {
+      dispatch({ type: 'SET_VALIDATION_ERRORS', payload: errors });
+      return;
+    }
+
+    dispatch({ type: 'SET_VALIDATION_ERRORS', payload: {} });
+
     if (!isLastStep) {
       dispatch({ type: 'NEXT_STEP' });
     } else {
-      // for now, we just log; later this triggers submission logic
       dispatch({ type: 'START_SUBMISSION' });
+      // submission simulation will be added later
     }
   };
 
@@ -48,13 +56,15 @@ const App: React.FC = () => {
     }
   };
 
+  const canGoNext = Object.keys(validationErrors).length === 0;
+
   return (
     <div className="app">
       {renderStep()}
 
       <NavigationButtons
         canGoBack={!isFirstStep}
-        canGoNext={true} // placeholder, will be driven by validation later
+        canGoNext={canGoNext}
         onPrevious={handlePrevious}
         onNext={handleNext}
         isFinalStep={isLastStep}

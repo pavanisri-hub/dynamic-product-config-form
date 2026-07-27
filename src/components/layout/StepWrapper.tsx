@@ -1,4 +1,3 @@
-// src/components/layout/StepWrapper.tsx
 import React from 'react';
 
 type StepWrapperProps = {
