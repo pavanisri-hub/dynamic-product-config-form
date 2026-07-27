@@ -1,3 +1,4 @@
+// src/App.tsx
 
 import React from 'react';
 import { useConfigContext } from './state/ConfigContext';
@@ -10,6 +11,7 @@ import {
 import { NavigationButtons } from './components/layout/NavigationButtons';
 import { validateStep } from './utils/validationRules';
 import { usePersistentConfig } from './hooks/usePersistentConfig';
+import { simulateSubmission } from './utils/submissionMock';
 
 const TOTAL_STEPS = 4;
 
@@ -17,12 +19,12 @@ const App: React.FC = () => {
   const { state, dispatch } = useConfigContext();
   usePersistentConfig();
 
-  const { currentStep, validationErrors } = state;
+  const { currentStep, validationErrors, isSubmitting } = state;
 
   const isFirstStep = currentStep === 0;
   const isLastStep = currentStep === TOTAL_STEPS - 1;
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const errors = validateStep(state);
     if (Object.keys(errors).length > 0) {
       dispatch({ type: 'SET_VALIDATION_ERRORS', payload: errors });
@@ -34,8 +36,16 @@ const App: React.FC = () => {
     if (!isLastStep) {
       dispatch({ type: 'NEXT_STEP' });
     } else {
+      // Final step: simulate submission
       dispatch({ type: 'START_SUBMISSION' });
-      // submission simulation will be added later
+      try {
+        await simulateSubmission();
+        dispatch({ type: 'SUBMISSION_SUCCESS' });
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Unknown error occurred.';
+        dispatch({ type: 'SUBMISSION_FAILURE', payload: message });
+      }
     }
   };
 
@@ -60,7 +70,7 @@ const App: React.FC = () => {
     }
   };
 
-  const canGoNext = Object.keys(validationErrors).length === 0;
+  const canGoNext = Object.keys(validationErrors).length === 0 && !isSubmitting;
 
   return (
     <div className="app">
