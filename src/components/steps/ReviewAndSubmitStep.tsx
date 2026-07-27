@@ -26,7 +26,18 @@ export const ReviewAndSubmitStep: React.FC = () => {
         </p>
       </div>
 
-      {isSubmitting && <p>Submitting configuration...</p>}
+               {isSubmitting && (
+        <p className="loading" role="status" aria-live="polite">
+          Submitting configuration, please wait...
+        </p>
+      )}
+
+      {!isSubmitting && !submissionError && (
+        <p className="success-message" role="status" aria-live="polite">
+          Configuration submitted successfully.
+        </p>
+      )}
+
       {submissionError && (
         <p role="alert" className="error-message">
           {submissionError}
