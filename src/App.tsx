@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useConfigContext } from './state/ConfigContext';
 import {
@@ -8,11 +9,14 @@ import {
 } from './components/steps';
 import { NavigationButtons } from './components/layout/NavigationButtons';
 import { validateStep } from './utils/validationRules';
+import { usePersistentConfig } from './hooks/usePersistentConfig';
 
 const TOTAL_STEPS = 4;
 
 const App: React.FC = () => {
   const { state, dispatch } = useConfigContext();
+  usePersistentConfig();
+
   const { currentStep, validationErrors } = state;
 
   const isFirstStep = currentStep === 0;

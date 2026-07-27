@@ -1,4 +1,3 @@
-// src/state/reducer.ts
 import type { ConfigState } from './types';
 import type { ConfigAction } from './actions';
 import { initialState } from './initialState';
@@ -57,6 +56,18 @@ export function configReducer(
         isSubmitting: false,
         submissionError: action.payload,
       };
+
+    case 'HYDRATE_STATE': {
+      const { payload } = action;
+      return {
+        ...state,
+        ...payload,
+        formData: {
+          ...state.formData,
+          ...(payload.formData ?? {}),
+        },
+      };
+    }
 
     case 'RESET_FORM':
       return initialState;

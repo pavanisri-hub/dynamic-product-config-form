@@ -1,4 +1,4 @@
-// src/state/ConfigContext.tsx
+
 import React, { createContext, useContext, useReducer } from 'react';
 import type { ConfigState } from './types';
 import type { ConfigAction } from './actions';

@@ -1,5 +1,5 @@
-// src/state/actions.ts
-import type { FormData, ValidationErrors } from './types';
+
+import type { ConfigState, FormData, ValidationErrors } from './types';
 
 export type ConfigAction =
   | {
@@ -12,4 +12,5 @@ export type ConfigAction =
   | { type: 'START_SUBMISSION' }
   | { type: 'SUBMISSION_SUCCESS' }
   | { type: 'SUBMISSION_FAILURE'; payload: string }
-  | { type: 'RESET_FORM' };
+  | { type: 'RESET_FORM' }
+  | { type: 'HYDRATE_STATE'; payload: Partial<ConfigState> };

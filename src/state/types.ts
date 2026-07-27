@@ -1,4 +1,3 @@
-// src/state/types.ts
 export type FormData = {
   productType: string | null;
   cpu: string | null;

@@ -1,16 +1,17 @@
-// src/state/initialState.ts
-export const initialState = {
+import type { ConfigState } from './types';
+
+export const initialState: ConfigState = {
   currentStep: 0,
   formData: {
-    productType: null as string | null,
-    cpu: null as string | null,
-    ram: null as string | null,
-    storage: null as string | null,
-    gpu: null as string | null,
+    productType: null,
+    cpu: null,
+    ram: null,
+    storage: null,
+    gpu: null,
     warranty: false,
     engravingText: '',
   },
-  validationErrors: {} as Record<string, string>,
+  validationErrors: {},
   isSubmitting: false,
-  submissionError: null as string | null,
+  submissionError: null,
 };
