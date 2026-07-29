@@ -1,5 +1,3 @@
-// src/App.tsx
-
 import React from 'react';
 import { useConfigContext } from './state/ConfigContext';
 import {
@@ -12,8 +10,10 @@ import { NavigationButtons } from './components/layout/NavigationButtons';
 import { validateStep } from './utils/validationRules';
 import { usePersistentConfig } from './hooks/usePersistentConfig';
 import { simulateSubmission } from './utils/submissionMock';
+import { Stepper } from './components/layout/Stepper';
 
 const TOTAL_STEPS = 4;
+const steps = ['Product Type', 'Components', 'Customization', 'Review'];
 
 const App: React.FC = () => {
   const { state, dispatch } = useConfigContext();
@@ -74,6 +74,7 @@ const App: React.FC = () => {
 
   return (
     <div className="app">
+      <Stepper currentStep={currentStep} steps={steps} />
       {renderStep()}
 
       <NavigationButtons

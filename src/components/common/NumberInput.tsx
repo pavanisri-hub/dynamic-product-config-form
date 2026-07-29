@@ -25,22 +25,27 @@ export const NumberInput: React.FC<NumberInputProps> = ({
       type: 'SET_FORM_DATA',
       payload: { field: name, value: event.target.value },
     });
+
+    if (state.validationErrors[String(name)]) {
+      const nextErrors = { ...state.validationErrors };
+      delete nextErrors[String(name)];
+      dispatch({ type: 'SET_VALIDATION_ERRORS', payload: nextErrors });
+    }
   };
 
   return (
     <div className="form-field">
-      <label>
-        <span>{label}</span>
-        <input
-          type="number"
-          name={name}
-          value={value ?? ''}
-          min={min}
-          max={max}
-          required={required}
-          onChange={handleChange}
-        />
-      </label>
+      <label htmlFor={`field-${String(name)}`}>{label}</label>
+      <input
+        id={`field-${String(name)}`}
+        type="number"
+        name={String(name)}
+        value={value ?? ''}
+        min={min}
+        max={max}
+        required={required}
+        onChange={handleChange}
+      />
     </div>
   );
 };

@@ -23,7 +23,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({ name, label }) => {
       <label>
         <input
           type="checkbox"
-          name={name}
+          name={String(name)}
           checked={checked}
           onChange={handleChange}
         />
